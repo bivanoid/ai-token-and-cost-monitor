@@ -1,0 +1,110 @@
+{
+  "plugin": {
+    "name": "AI Token Usage",
+    "description": "Track real-time AI API token usage, quota limits, and estimated costs across Anthropic, Gemini, OpenAI, and OpenRouter."
+  },
+  "settings": {
+    "glyph": {
+      "label": "Custom Glyph",
+      "description": "Icon glyph shown on the bar widget and panel header."
+    },
+    "show_bar_text": {
+      "label": "Show Bar Text",
+      "description": "Show or hide token/cost/provider text (e.g. C: OK | G: 1.92M) next to the bar icon."
+    },
+    "anthropic_api_key": {
+      "label": "Anthropic API Key",
+      "description": "Anthropic Admin Key (sk-ant-admin...) for organization usage/cost reports, or standard API Key (sk-ant-...) for rate-limit status."
+    },
+    "gemini_api_key": {
+      "label": "Google Gemini API Key",
+      "description": "Google AI Studio API Key (AIza...) to validate active models and track Gemini quota/usage."
+    },
+    "openai_api_key": {
+      "label": "OpenAI API Key",
+      "description": "OpenAI Admin/Organization Key (sk-...) for completion usage and cost reports, or standard key for rate-limit checks."
+    },
+    "openrouter_api_key": {
+      "label": "OpenRouter API Key",
+      "description": "OpenRouter API Key (sk-or-...) to fetch exact credit usage, remaining balance, and rate limits."
+    },
+    "deepseek_api_key": {
+      "label": "DeepSeek API Key",
+      "description": "DeepSeek API Key (sk-...) to fetch account credit balance and track DeepSeek usage."
+    },
+    "poll_interval_sec": {
+      "label": "Poll Interval (seconds)",
+      "description": "How often the background service refreshes provider usage data (30 to 3600 seconds)."
+    },
+    "scan_local_logs": {
+      "label": "Scan Local Coding Agent Logs",
+      "description": "Auto-discover daily and monthly token usage from local Claude Code (~/.claude) and OpenCode/Gemini logs."
+    },
+    "bar_display_mode": {
+      "label": "Bar Display Mode",
+      "description": "Choose what summary metric is shown on the top/side bar widget.",
+      "options": {
+        "total_tokens": "Total Monthly Tokens",
+        "total_cost": "Total Monthly Spend ($)",
+        "active_provider": "Per-Provider Breakdown"
+      }
+    },
+    "monthly_budget_usd": {
+      "label": "Monthly Budget (USD)",
+      "description": "Target monthly spend limit in USD used for budget progress bar and warning thresholds."
+    },
+    "daily_token_limit": {
+      "label": "Daily Token Quota Limit",
+      "description": "Target daily token limit per provider (set 0 to hide the daily quota bar)."
+    }
+  },
+  "widget": {
+    "loading": "Syncing...",
+    "no_providers": "No AI keys",
+    "tooltip": {
+      "title": "AI Token & Cost Monitor",
+      "last_sync": "Last sync",
+      "today": "Today",
+      "month": "This month",
+      "empty": "No API keys configured. Click to open panel."
+    }
+  },
+  "panel": {
+    "title": "AI Token & Cost Monitor",
+    "refresh": "Refresh",
+    "refreshing": "Syncing...",
+    "settings": "Settings",
+    "close": "Close",
+    "last_synced": "Last synced",
+    "summary": {
+      "title": "Monthly Overview",
+      "total_tokens": "Total Tokens (Month)",
+      "today_tokens": "Today",
+      "input": "Input",
+      "output": "Output",
+      "budget": "Monthly Spend"
+    },
+    "empty": {
+      "title": "No AI Providers Configured",
+      "body": "Add one or more API keys in Settings -> Plugins -> AI Token Usage, or enable local coding agent log scanning to start tracking token usage and costs.",
+      "action": "Open Settings"
+    },
+    "provider": {
+      "input_tokens": "Input",
+      "output_tokens": "Output",
+      "cache_tokens": "Cached",
+      "cost": "Cost",
+      "monthly_spend": "Monthly Spend",
+      "daily_quota": "Daily Quota",
+      "today": "Today",
+      "quota": "Quota / Rate Limit",
+      "status": {
+        "ok": "Active",
+        "local": "Local Logs",
+        "rate_limited": "Rate Limited",
+        "auth_error": "Auth Error",
+        "error": "Error"
+      }
+    }
+  }
+}
